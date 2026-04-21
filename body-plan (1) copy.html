@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BODY PLAN">
+<title>BODY PLAN</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --tan: #C9B99A;
+    --sand: #E2D5C0;
+    --terracotta: #C17A5A;
+    --terracotta-muted: #D4967A;
+    --gold: #B8976B;
+    --gold-light: #D4B896;
+    --black: #1A1714;
+    --dark: #2C2620;
+    --mid: #6B5E52;
+    --light-mid: #9B8E82;
+    --border: rgba(184,151,107,0.25);
+    --shadow: 0 4px 24px rgba(44,38,32,0.08);
+    --shadow-sm: 0 2px 12px rgba(44,38,32,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--warm-white);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: env(safe-area-inset-top, 0) 0 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px 12px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 400; letter-spacing: 0.28em;
+    color: var(--dark); text-transform: uppercase;
+  }
+  .nav-day {
+    font-size: 11px; font-weight: 400; letter-spacing: 0.12em;
+    color: var(--light-mid); text-transform: uppercase;
+  }
+  .nav-tabs {
+    display: flex; overflow-x: auto; gap: 0;
+    scrollbar-width: none; -ms-overflow-style: none;
+    padding: 0 16px 12px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: none; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 400; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--light-mid);
+    padding: 6px 14px; cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active {
+    color: var(--dark);
+    border-bottom-color: var(--gold);
+  }
+
+  /* MAIN */
+  .main {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+    min-height: 100dvh;
+  }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO STRIP */
+  .hero {
+    background: var(--dark);
+    padding: 28px 24px 24px;
+    margin-bottom: 0;
+  }
+  .hero-phase {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .hero-day-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; line-height: 1.15;
+    color: var(--cream); margin-bottom: 8px;
+  }
+  .hero-vibe {
+    font-size: 12px; font-weight: 300; letter-spacing: 0.04em;
+    color: var(--light-mid); font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    padding: 16px 24px 20px;
+    background: var(--dark);
+    border-bottom: 1px solid rgba(184,151,107,0.15);
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-mid); }
+  .progress-pct { font-size: 13px; font-weight: 400; color: var(--gold); }
+  .progress-bar {
+    height: 2px; background: rgba(184,151,107,0.2); border-radius: 1px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--gold), var(--terracotta-muted));
+    border-radius: 1px; transition: width 0.5s ease;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 12px 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(184,151,107,0.12);
+  }
+  .card-dark {
+    background: var(--dark);
+    border-color: rgba(184,151,107,0.15);
+  }
+  .card-title {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--light-mid); margin-bottom: 14px; font-weight: 400;
+  }
+  .card-dark .card-title { color: rgba(155,142,130,0.7); }
+
+  /* CHECKLIST */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: opacity 0.2s ease;
+    position: relative;
+  }
+  .check-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .check-item:first-child { padding-top: 0; }
+  .check-box {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 1.5px solid var(--tan);
+    border-radius: 6px; position: relative;
+    transition: all 0.25s ease; margin-top: 1px;
+    background: transparent;
+  }
+  .check-item.done .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .check-item.done .check-box::after {
+    content: '';
+    position: absolute; top: 4px; left: 3px;
+    width: 10px; height: 6px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg);
+  }
+  .check-item.done .check-text {
+    text-decoration: line-through;
+    color: var(--light-mid);
+  }
+  .check-text { font-size: 13.5px; line-height: 1.5; color: var(--dark); flex: 1; }
+  .check-sub { font-size: 11px; color: var(--light-mid); margin-top: 2px; display: block; }
+  .check-item.done { opacity: 0.65; }
+
+  /* WORKOUT SECTION */
+  .workout-block {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .workout-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 400; color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .workout-meta {
+    font-size: 11px; color: var(--light-mid); letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .exercise-item {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(184,151,107,0.2);
+  }
+  .exercise-item:last-child { border-bottom: none; }
+  .exercise-name {
+    font-size: 13.5px; font-weight: 400; color: var(--dark); margin-bottom: 3px;
+  }
+  .exercise-detail {
+    font-size: 11.5px; color: var(--mid); line-height: 1.55;
+  }
+  .exercise-cue {
+    font-size: 11px; color: var(--terracotta); margin-top: 3px;
+    font-style: italic; font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* TIME BADGE */
+  .time-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--sand); border-radius: 20px;
+    padding: 5px 12px; font-size: 11px; color: var(--mid);
+    letter-spacing: 0.06em; margin-bottom: 14px;
+  }
+
+  /* QUICK 7 */
+  .q7-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: calc(100% - 32px); margin: 0 16px 12px;
+    background: var(--dark); color: var(--gold);
+    border: 1px solid rgba(184,151,107,0.25);
+    border-radius: 14px; padding: 16px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    cursor: pointer; font-weight: 400;
+    transition: all 0.2s ease;
+  }
+  .q7-btn:active { transform: scale(0.98); }
+  .q7-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); }
+
+  /* Q7 MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,23,20,0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: flex-end;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white);
+    border-radius: 24px 24px 0 0;
+    padding: 0 0 calc(env(safe-area-inset-bottom,0px) + 32px);
+    width: 100%; max-height: 90dvh; overflow-y: auto;
+  }
+  .modal-handle {
+    width: 36px; height: 3px; background: var(--sand);
+    border-radius: 2px; margin: 14px auto 18px;
+  }
+  .modal-header {
+    padding: 0 24px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; color: var(--dark);
+  }
+  .modal-sub { font-size: 12px; color: var(--light-mid); margin-top: 4px; }
+  .modal-body { padding: 20px 24px; }
+  .q7-exercise {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .q7-exercise:last-child { border-bottom: none; }
+  .q7-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--gold); min-width: 28px;
+  }
+  .q7-info { flex: 1; }
+  .q7-name { font-size: 14px; color: var(--dark); margin-bottom: 2px; }
+  .q7-desc { font-size: 11px; color: var(--light-mid); }
+  .q7-timer {
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--terracotta); background: rgba(193,122,90,0.1);
+    padding: 3px 9px; border-radius: 10px;
+  }
+  .close-btn {
+    display: block; width: calc(100% - 48px); margin: 8px 24px 0;
+    background: var(--dark); color: var(--cream);
+    border: none; border-radius: 12px; padding: 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    letter-spacing: 0.1em; cursor: pointer; text-transform: uppercase;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px; margin: 12px 16px;
+  }
+  .stat-card {
+    background: white; border-radius: 14px;
+    padding: 14px 12px; text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(184,151,107,0.1);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--dark); line-height: 1;
+  }
+  .stat-label {
+    font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--light-mid); margin-top: 5px;
+  }
+
+  /* FOOD SECTION */
+  .food-header {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; font-style: italic; color: var(--mid);
+    text-align: center; padding: 16px 24px 4px;
+    letter-spacing: 0.02em;
+  }
+  .meal-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+  }
+  .meal-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--gold); min-width: 18px;
+  }
+  .meal-text { font-size: 13px; color: var(--dark); line-height: 1.5; }
+
+  /* CHECKIN */
+  .checkin-card {
+    background: linear-gradient(135deg, var(--dark) 0%, #352E27 100%);
+    border: 1px solid rgba(184,151,107,0.2);
+  }
+  .checkin-card .card-title { color: var(--gold); }
+  .checkin-card .check-text { color: var(--cream); }
+  .checkin-card .check-item { border-bottom-color: rgba(184,151,107,0.15); }
+  .checkin-card .check-box { border-color: rgba(184,151,107,0.4); }
+
+  /* NOTES TEXTAREA */
+  .notes-area {
+    width: 100%; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--dark); background: var(--cream);
+    resize: none; outline: none; min-height: 80px;
+    margin-top: 10px; line-height: 1.6;
+  }
+
+  /* RESET BTN */
+  .reset-btn {
+    display: block; margin: 4px 16px 0;
+    background: none; border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 20px;
+    color: var(--light-mid); font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; width: calc(100% - 32px); transition: all 0.2s ease;
+  }
+  .reset-btn:active { background: var(--sand); }
+
+  /* TAG */
+  .tag {
+    display: inline-block; padding: 3px 10px;
+    background: rgba(184,151,107,0.15); border-radius: 20px;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+
+  /* SECTION SPACING */
+  .section-gap { height: 8px; }
+  .section-end { height: 24px; }
+
+  /* SPECIAL PHASE BANNER */
+  .phase-banner {
+    margin: 12px 16px 0;
+    background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
+    border-radius: 12px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .phase-banner-icon { font-size: 16px; }
+  .phase-banner-text { font-size: 12px; color: white; line-height: 1.45; }
+  .phase-banner-text strong { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* SCROLL DIVIDER */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 4px 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Body Plan</div>
+    <div class="nav-day" id="nav-day-label"></div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="today">Today</button>
+    <button class="tab-btn" data-tab="workout">Movement</button>
+    <button class="tab-btn" data-tab="food">Food</button>
+    <button class="tab-btn" data-tab="progress">Progress</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TODAY TAB -->
+  <section class="section active" id="tab-today">
+
+    <div class="hero">
+      <div class="hero-phase" id="phase-label"></div>
+      <div class="hero-day-type" id="day-type-label"></div>
+      <div class="hero-vibe" id="day-vibe"></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label">Today's Progress</span>
+        <span class="progress-pct" id="prog-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div id="phase-banner-wrap"></div>
+
+    <!-- Daily Non-Negotiables -->
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">Daily Non-Negotiables</div>
+      <div id="non-neg-list"></div>
+    </div>
+
+    <!-- Day-specific checklist -->
+    <div class="card">
+      <div class="card-title">Today's Checklist</div>
+      <div id="today-checklist"></div>
+    </div>
+
+    <!-- Q7 Button -->
+    <button class="q7-btn" id="q7-open-btn">
+      <div class="q7-dot"></div>
+      Quick &amp; Dirty 7 — Emergency Mode
+    </button>
+
+    <button class="reset-btn" id="reset-btn">Reset Today</button>
+    <div class="section-end"></div>
+  </section>
+
+  <!-- WORKOUT TAB -->
+  <section class="section" id="tab-workout">
+    <div class="hero">
+      <div class="hero-phase" id="wo-phase-label"></div>
+      <div class="hero-day-type" id="wo-day-label"></div>
+      <div class="hero-vibe" id="wo-vibe"></div>
+    </div>
+    <div style="padding: 16px 16px 0;">
+      <div class="time-badge" id="wo-time-badge">⏱ 25–30 min</div>
+    </div>
+    <div id="workout-content"></div>
+    <div class="section-end"></div>
+  </section>
+
+  <!-- FOOD TAB -->
+  <section class="section" id="tab-food">
+    <div class="hero">
+      <div class="hero-phase" id="food-phase-label">Food Rules</div>
+      <div class="hero-day-type" style="font-size:26px;" id="food-title">Stay Fed. Stay Sculpted.</div>
+      <div class="hero-vibe">Enough food to keep your curves and your calm.</div>
+    </div>
+
+    <div class="food-header" id="food-subhead">Today's eating rhythm</div>
+
+    <div class="card">
+      <div class="card-title">Daily Rhythm</div>
+      <div id="food-meals"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Body Rules</div>
+      <div id="food-rules-list"></div>
+    </div>
+
+    <div id="food-special-card"></div>
+
+    <div class="section-end"></div>
+  </section>
+
+  <!-- PROGRESS TAB -->
+  <section class="section" id="tab-progress">
+    <div class="hero">
+      <div class="hero-phase">Progress</div>
+      <div class="hero-day-type" style="font-size:28px;">Track the Shift.</div>
+      <div class="hero-vibe">Consistency is the only metric that matters.</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-streak">0</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-current-day">1</div>
+        <div class="stat-label">Program Day</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-week-rate">–</div>
+        <div class="stat-label">This Week</div>
+      </div>
+    </div>
+
+    <div id="checkin-reminder"></div>
+
+    <div class="card">
+      <div class="card-title">Today's Check-In</div>
+      <div id="checkin-items"></div>
+      <textarea class="notes-area" id="notes-area" placeholder="How do you feel today? (optional)"></textarea>
+    </div>
+
+    <div class="card" style="text-align:center; padding: 28px 20px;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--dark); margin-bottom:8px; font-style:italic;">
+        "You are not chasing it.<br>You are maintaining it."
+      </div>
+      <div style="font-size:11px; color:var(--light-mid); letter-spacing:0.08em;">Less chaos. More results.</div>
+    </div>
+
+    <div class="section-end"></div>
+  </section>
+
+</main>
+
+<!-- QUICK 7 MODAL -->
+<div class="modal-overlay" id="q7-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">Quick &amp; Dirty 7</div>
+      <div class="modal-sub">7 minutes. Still counts. You still tightened up.</div>
+    </div>
+    <div class="modal-body">
+      <div class="q7-exercise">
+        <div class="q7-num">01</div>
+        <div class="q7-info">
+          <div class="q7-name">Glute Bridges</div>
+          <div class="q7-desc">Slow and controlled. Squeeze at the top. Pelvic floor lifted.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+      <div class="q7-exercise">
+        <div class="q7-num">02</div>
+        <div class="q7-info">
+          <div class="q7-name">Slow Squats</div>
+          <div class="q7-desc">3 sec down. Hold 1 sec. Stand with intention. Core braced.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+      <div class="q7-exercise">
+        <div class="q7-num">03</div>
+        <div class="q7-info">
+          <div class="q7-name">Standing Oblique Crunches</div>
+          <div class="q7-desc">Each side. Ribs down. Waist in. Elbow to knee, slow.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+      <div class="q7-exercise">
+        <div class="q7-num">04</div>
+        <div class="q7-info">
+          <div class="q7-name">Arm Pulses + Circles</div>
+          <div class="q7-desc">Arms at shoulder height. Small pulses back, then small circles. Shoulders down.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+      <div class="q7-exercise">
+        <div class="q7-num">05</div>
+        <div class="q7-info">
+          <div class="q7-name">Dead Bugs</div>
+          <div class="q7-desc">Low back to floor. Opposite arm + leg. Exhale on extend. Rib cage stays down.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+      <div class="q7-exercise">
+        <div class="q7-num">06</div>
+        <div class="q7-info">
+          <div class="q7-name">Posture + Core Hold</div>
+          <div class="q7-desc">Stand or forearm plank. Lift pelvic floor. Stack ribs. Chin tucked. Breathe.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+      <div class="q7-exercise">
+        <div class="q7-num">07</div>
+        <div class="q7-info">
+          <div class="q7-name">Legs Up Wall or Shake Plate</div>
+          <div class="q7-desc">Drain the legs. Deep breathing. You're done. Body is responding.</div>
+        </div>
+        <div class="q7-timer">1 min</div>
+      </div>
+    </div>
+    <button class="close-btn" id="q7-close-btn">Close</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const START_DATE_KEY = 'bp_start_date';
+const PROGRESS_KEY = 'bp_progress';
+const STREAK_KEY = 'bp_streak';
+const LAST_DONE_KEY = 'bp_last_done';
+const NOTES_KEY = 'bp_notes';
+const CHECKIN_KEY = 'bp_checkin';
+
+const DAYS_OF_WEEK = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// Day type by weekday index (0=Sun)
+const DAY_TYPE_MAP = {
+  0: 'restore',
+  1: 'lower',
+  2: 'core',
+  3: 'lower',
+  4: 'arms',
+  5: 'lower',
+  6: 'pilates'
+};
+
+const DAY_TYPES = {
+  lower: {
+    name: 'Lower Body Sculpt',
+    vibe: 'Sculpted, lifted, and in full control.',
+    time: '25–35 min',
+  },
+  core: {
+    name: 'Pilates Waist + Core',
+    vibe: 'Long waist. Deep core. Everything tighter.',
+    time: '20–28 min',
+  },
+  arms: {
+    name: 'Arms + Posture + Walk',
+    vibe: 'Open posture. Defined lines. Feminine strength.',
+    time: '20–25 min',
+  },
+  pilates: {
+    name: 'Pilates Lengthen + Light Sculpt',
+    vibe: 'You will leave feeling longer and tighter.',
+    time: '25–30 min',
+  },
+  restore: {
+    name: 'Restore + Walk + Drain',
+    vibe: 'Today you recover. This is still the work.',
+    time: '20–30 min',
+  }
+};
+
+const WORKOUTS = {
+  lower: {
+    rounds: '3 rounds',
+    exercises: [
+      { name: 'Slow Squats', detail: '12 reps · 3s down, 1s hold, 2s up', cue: 'Pelvic floor lifted. Ribs stacked. Knees track over toes.' },
+      { name: 'Reverse Lunges', detail: '10 reps each leg · Slow and controlled', cue: 'Back knee floats down. Core braced. No forward lean.' },
+      { name: 'Romanian Deadlifts', detail: '12 reps · Hinge at hips, 3s down', cue: 'Soft knee bend. Feel the hamstring lengthen. Spine long.' },
+      { name: 'Glute Bridges', detail: '15 reps · 2s up, 2s hold at top', cue: 'Squeeze glutes before you lift. Pelvic floor engaged throughout.' },
+      { name: 'Donkey Kicks', detail: '15 reps each leg · Slow circles optional', cue: 'Hips square. Don\'t rotate. Squeeze at top position.' },
+      { name: 'Standing Oblique Crunches', detail: '12 reps each side · Controlled tempo', cue: 'Ribs down. Elbow pulls to hip. Waist working, not hips swinging.' },
+    ]
+  },
+  core: {
+    rounds: '3 rounds',
+    exercises: [
+      { name: 'Dead Bugs', detail: '10 reps each side · Exhale on extension', cue: 'Low back STAYS on the floor. Rib cage heavy. Pelvic floor up.' },
+      { name: 'Heel Taps', detail: '20 reps total · Slow and deliberate', cue: 'Lower abs doing the work. No momentum. Breathe out as you lower.' },
+      { name: 'Leg Lowers', detail: '10 reps · 4s down', cue: 'Stop before low back lifts. Engage deep core before each rep.' },
+      { name: 'Toe Taps', detail: '20 reps total · 90° tabletop position', cue: 'Waist pulls in. Ribs connect to hip bones. Breathe steadily.' },
+      { name: 'Glute Bridge Hold', detail: '45 sec hold · Pulsing optional last 10 sec', cue: 'Neutral spine. Pelvic floor lifted the entire hold. Ribs down.' },
+      { name: 'Side-Lying Oblique Work', detail: '15 reps each side · Slow crunches', cue: 'Waist to the ceiling. Don\'t roll. Top elbow pulls toward hip.' },
+      { name: 'Forearm Plank', detail: '30–45 sec · Focus on form not time', cue: 'Hips level. Ribs pulled in. Breathe. No holding breath.' },
+    ]
+  },
+  arms: {
+    rounds: '2–3 rounds',
+    exercises: [
+      { name: 'Arm Circles', detail: '20 forward, 20 backward · No weights', cue: 'Shoulders DOWN. Arms straight. Posture tall throughout.' },
+      { name: 'Lateral Raises', detail: '12 reps · 2s up, 3s down · light weights', cue: 'Lead with elbows, not wrists. Stop at shoulder height.' },
+      { name: 'Front Raises', detail: '10 reps · Slow and controlled', cue: 'Core engaged. No swinging. Exhale on lift.' },
+      { name: 'Overhead Press', detail: '12 reps · Ribs down, don\'t arch back', cue: 'Stack wrists. Press tall. Rib cage stays neutral.' },
+      { name: 'Tricep Pulses', detail: '20 small pulses · Arms extended behind', cue: 'Tiny range. Big burn. Shoulders down and back.' },
+      { name: 'Wall Angels', detail: '10 reps · Slow, full range against wall', cue: 'Entire spine, shoulders, and wrists touching the wall. Breathe.' },
+      { name: 'Chest Opening Hold', detail: '60 sec · Arms wide, shoulder blades squeeze', cue: 'This is posture work. This changes how you carry yourself.' },
+    ]
+  },
+  pilates: {
+    rounds: '2–3 rounds',
+    exercises: [
+      { name: 'Inner Thigh Squeezes', detail: '20 reps · Pillow or ball between knees', cue: 'Pelvic floor up. Squeeze and release. Not clenching glutes.' },
+      { name: 'Clam Shells', detail: '15 reps each side · Slow open', cue: 'Hip stack. Don\'t roll back. Feel outer glute fire.' },
+      { name: 'Side-Lying Leg Lifts', detail: '15 reps each side · Pointed toe', cue: 'Core long and lifted. Top hip stacked. Waist off the floor.' },
+      { name: 'Pilates Waist Rotations', detail: '10 each side · Seated or standing', cue: 'Initiate from waist, not shoulders. Ribs connected. Breathe out as you rotate.' },
+      { name: 'Glute Activation Pulses', detail: '20 pulses each leg in bridge', cue: 'Small range is fine. Squeeze intentionally each time.' },
+      { name: 'Full Body Stretch Flow', detail: '2–3 min · Hip flexors, chest, spine', cue: 'Breathe into every stretch. Let the body open. This is the reward.' },
+    ]
+  },
+  restore: {
+    rounds: 'No rounds',
+    exercises: [
+      { name: 'Walk', detail: '20–30 min · Easy pace', cue: 'Walk tall. Shoulders down. Ribs stacked. Slight core engagement.' },
+      { name: 'Shake Plate (Optional)', detail: '10 min · Recovery + lymph drainage', cue: 'Passive work. Let it do the job. This reduces puffiness.' },
+      { name: 'Legs Up the Wall', detail: '5–10 min · Fully passive', cue: 'Drain the legs. Deep breathing. Lymph loves this.' },
+      { name: 'Gentle Core Activation', detail: '3 min · Pelvic floor breath work', cue: 'Inhale to expand. Exhale to lift and draw in. Just breath + awareness.' },
+      { name: 'Dry Brushing (Optional)', detail: '3–5 min before shower', cue: 'Upward strokes toward the heart. De-puff and circulation support.' },
+      { name: 'De-Bloat Habit Check', detail: 'Review your food + water today', cue: 'Water? Protein? Potassium-rich foods? Avoiding excess sodium?' },
+    ]
+  }
+};
+
+const NON_NEGOTIABLES = [
+  { id: 'nn_walk', text: 'Walk', sub: '20–30 min • tall posture, slight core engagement' },
+  { id: 'nn_core', text: 'Core Activation + Pelvic Floor', sub: '5 min • can be done anywhere, anytime' },
+  { id: 'nn_posture', text: 'Posture Reset', sub: 'Shoulders down, ribs stacked, chin tucked' },
+  { id: 'nn_hydration', text: 'Hydration Goal', sub: '2–3L water today' },
+  { id: 'nn_protein', text: 'Protein at Every Meal', sub: 'The non-negotiable for keeping your shape' },
+];
+
+const REVEAL_NON_NEG = [
+  { id: 'nn_walk', text: 'Easy Walk', sub: '20 min • light effort only' },
+  { id: 'nn_core', text: 'Core Breath Work', sub: '3 min • pelvic floor awareness' },
+  { id: 'nn_posture', text: 'Posture Check', sub: 'Open chest, stacked spine' },
+  { id: 'nn_hydration', text: 'Hydration', sub: 'Water between everything' },
+  { id: 'nn_protein', text: 'Protein First', sub: 'Before any sweets or drinks' },
+];
+
+const SNATCH_NON_NEG = [
+  { id: 'nn_walk', text: 'Walk', sub: '30–40 min • brisk, tall, intentional' },
+  { id: 'nn_core', text: 'Core Activation', sub: '8 min • deep core focus today' },
+  { id: 'nn_posture', text: 'Posture Work', sub: 'Extra time on wall angels + chest opening' },
+  { id: 'nn_hydration', text: 'Hydration', sub: '2.5–3L + electrolytes' },
+  { id: 'nn_protein', text: 'Protein + Greens Priority', sub: 'Potassium-rich foods. No excess sodium.' },
+];
+
+const DAY_CHECKLISTS = {
+  lower: [
+    { id: 'dl_wo', text: 'Complete Lower Body Sculpt workout', sub: '3 rounds · 25–35 min' },
+    { id: 'dl_stretch', text: 'Hip flexor + hamstring stretch after', sub: '3 min minimum' },
+    { id: 'dl_sp', text: 'Shake plate (optional)', sub: '10 min recovery' },
+  ],
+  core: [
+    { id: 'dc_wo', text: 'Complete Pilates Waist + Core workout', sub: '3 rounds · 20–28 min' },
+    { id: 'dc_sp', text: 'Shake plate (optional)', sub: '10 min recovery' },
+    { id: 'dc_breath', text: 'Pelvic floor breath work before bed', sub: '3 min · inhale expand, exhale lift' },
+  ],
+  arms: [
+    { id: 'da_wo', text: 'Complete Arms + Posture workout', sub: '2–3 rounds · 20–25 min' },
+    { id: 'da_chest', text: 'Chest opening stretch hold', sub: '2 min · shoulder blades back' },
+    { id: 'da_wall', text: 'Wall angels before sleep', sub: '5 reps · spine awareness' },
+  ],
+  pilates: [
+    { id: 'dp_wo', text: 'Complete Pilates Lengthen + Sculpt', sub: '2–3 rounds · 25–30 min' },
+    { id: 'dp_stretch', text: 'Full body stretch flow', sub: 'Let the body open up' },
+    { id: 'dp_sp', text: 'Shake plate (optional)', sub: '10 min recovery' },
+  ],
+  restore: [
+    { id: 'dr_walk', text: 'Walk', sub: '20–30 min easy pace' },
+    { id: 'dr_legs', text: 'Legs up the wall', sub: '5–10 min · drain and de-puff' },
+    { id: 'dr_db', text: 'Dry brushing (optional)', sub: 'Before shower · upward strokes' },
+    { id: 'dr_debloat', text: 'De-bloat habit check', sub: 'Water, protein, potassium-rich foods' },
+  ],
+};
+
+const FOOD_MEALS = {
+  normal: [
+    { n: '1', t: 'Protein-forward breakfast', d: 'Eggs, greek yogurt, protein shake, cottage cheese' },
+    { n: '2', t: 'Balanced lunch', d: 'Protein + veggies + carb (rice, potato, bread)' },
+    { n: '3', t: 'Snack if hungry', d: 'Don\'t skip if you need it. Protein or fruit.' },
+    { n: '4', t: 'Balanced dinner', d: 'Protein + veggies. Lighter on extra starch if feeling full.' },
+    { n: '5', t: 'Protein before sweets', d: 'If you\'re having dessert or a drink, eat protein first.' },
+  ],
+  snatch: [
+    { n: '1', t: 'Protein-forward breakfast', d: 'Eggs or greek yogurt. No bloat triggers.' },
+    { n: '2', t: 'Light balanced lunch', d: 'Lean protein + greens + sweet potato or rice' },
+    { n: '3', t: 'Snack: fruit + protein', d: 'Banana, berries, or melon. Potassium matters this week.' },
+    { n: '4', t: 'Light dinner', d: 'Chicken or fish + greens + minimal sodium' },
+    { n: '5', t: 'No late extras', d: 'Digestion light going into the next day.' },
+  ],
+  reveal: [
+    { n: '1', t: 'Easy breakfast', d: 'Keep it simple. Eggs, fruit, or greek yogurt.' },
+    { n: '2', t: 'Protein + potatoes or rice', d: 'Steady energy. Not too heavy.' },
+    { n: '3', t: 'Stay fed — no skipping', d: 'Showing up starved = puffy and chaotic later.' },
+    { n: '4', t: 'Dinner: protein-forward', d: 'Clean and satisfying. Your body is happy.' },
+    { n: '5', t: 'If drinking: water between drinks + protein before', d: 'Protect the physique you built.' },
+  ]
+};
+
+const FOOD_RULES = {
+  normal: [
+    { id: 'fr1', text: 'Protein at every meal', sub: 'Non-negotiable for shape retention' },
+    { id: 'fr2', text: 'Hydration goal hit', sub: '2–3L water today' },
+    { id: 'fr3', text: 'Fiber + whole foods', sub: 'Keeps digestion clean and stomach flat' },
+    { id: 'fr4', text: 'No long gaps without eating', sub: 'Starving = stress body = puffiness' },
+    { id: 'fr5', text: 'Anti-bloat awareness', sub: 'Limit excess sodium, carbonation, raw onion, artificial sweeteners' },
+  ],
+  snatch: [
+    { id: 'fr1', text: 'Reduced sodium today', sub: 'Avoid added salt, soy, processed sauces' },
+    { id: 'fr2', text: 'Prioritize protein + greens', sub: 'This is the foundation of snatch week' },
+    { id: 'fr3', text: 'Potassium-rich foods', sub: 'Banana, sweet potato, avocado, spinach' },
+    { id: 'fr4', text: 'Light, steady digestion', sub: 'No crash dieting. Stay fed.' },
+    { id: 'fr5', text: 'Extra hydration', sub: '2.5–3L + electrolytes' },
+  ],
+  reveal: [
+    { id: 'fr1', text: 'Stay fed', sub: 'No starving. Your body needs fuel to look good.' },
+    { id: 'fr2', text: 'Protein + fruit / rice / potatoes', sub: 'Over random junk or processed food' },
+    { id: 'fr3', text: 'Water between drinks (if drinking)', sub: 'De-puff and stay in control' },
+    { id: 'fr4', text: 'Keep digestion clean', sub: 'No new weird foods right now' },
+    { id: 'fr5', text: 'Choose tight + energized', sub: 'Every food choice: will this make me feel good?' },
+  ]
+};
+
+const CHECKIN_PROMPTS = [
+  { id: 'ci_energy', text: 'Energy felt good today', sub: 'Rating: strong / ok / low' },
+  { id: 'ci_bloat', text: 'Minimal bloating', sub: 'Feel flat and clean?' },
+  { id: 'ci_waist', text: 'Waist feels tighter', sub: 'Can you feel the definition?' },
+  { id: 'ci_legs', text: 'Legs feeling toned', sub: 'That firmness building?' },
+  { id: 'ci_conf', text: 'Confidence is up', sub: 'The mirror is becoming your friend.' },
+  { id: 'ci_photo', text: 'Progress photo taken', sub: 'Same lighting. Front / side / back.' },
+];
+
+// ============================================================
+// LOGIC
+// ============================================================
+function getOrSetStartDate() {
+  let d = localStorage.getItem(START_DATE_KEY);
+  if (!d) {
+    d = new Date().toISOString().split('T')[0];
+    localStorage.setItem(START_DATE_KEY, d);
+  }
+  return new Date(d + 'T00:00:00');
+}
+
+function getProgramDay() {
+  const start = getOrSetStartDate();
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const diff = Math.floor((today - start) / 86400000);
+  return Math.min(Math.max(diff + 1, 1), 45);
+}
+
+function getPhase(day) {
+  if (day <= 31) return 'phase1';
+  if (day <= 38) return 'phase2';
+  return 'phase3';
+}
+
+function getPhaseLabel(phase) {
+  if (phase === 'phase1') return 'Phase 1 · Build + Sculpt';
+  if (phase === 'phase2') return 'Phase 2 · Snatch Week';
+  return 'Phase 3 · Reveal Mode';
+}
+
+function getDayType() {
+  const dow = new Date().getDay();
+  return DAY_TYPE_MAP[dow];
+}
+
+function getTodayKey() {
+  return 'bp_day_' + new Date().toISOString().split('T')[0];
+}
+
+function loadTodayProgress() {
+  const raw = localStorage.getItem(getTodayKey());
+  return raw ? JSON.parse(raw) : {};
+}
+
+function saveTodayProgress(obj) {
+  localStorage.setItem(getTodayKey(), JSON.stringify(obj));
+  updateStreakData();
+}
+
+function updateStreakData() {
+  const today = new Date().toISOString().split('T')[0];
+  const prog = loadTodayProgress();
+  const vals = Object.values(prog);
+  if (vals.length > 0 && vals.every(v => v)) {
+    // Day is complete
+    const last = localStorage.getItem(LAST_DONE_KEY);
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yKey = yesterday.toISOString().split('T')[0];
+    let streak = parseInt(localStorage.getItem(STREAK_KEY) || '0');
+    if (last === yKey) {
+      streak++;
+    } else if (last !== today) {
+      streak = 1;
+    }
+    localStorage.setItem(STREAK_KEY, String(streak));
+    localStorage.setItem(LAST_DONE_KEY, today);
+  }
+}
+
+function getWeekRate() {
+  let done = 0, total = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = 'bp_day_' + d.toISOString().split('T')[0];
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      total++;
+      const vals = Object.values(JSON.parse(raw));
+      if (vals.length > 0 && vals.some(v => v)) done++;
+    }
+  }
+  if (total === 0) return '–';
+  return Math.round((done/total)*100) + '%';
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function makeCheckItem(id, text, sub, progress, scope) {
+  const done = progress[id] ? 'done' : '';
+  return `<div class="check-item ${done}" data-id="${id}" data-scope="${scope}">
+    <div class="check-box"></div>
+    <div class="check-text">${text}${sub ? `<span class="check-sub">${sub}</span>` : ''}</div>
+  </div>`;
+}
+
+function renderToday() {
+  const day = getProgramDay();
+  const phase = getPhase(day);
+  const dt = getDayType();
+  const info = DAY_TYPES[dt];
+  const progress = loadTodayProgress();
+
+  // Phase banner
+  const phaseBannerWrap = document.getElementById('phase-banner-wrap');
+  if (phase === 'phase2') {
+    phaseBannerWrap.innerHTML = `<div class="phase-banner"><div class="phase-banner-icon">✦</div><div class="phase-banner-text"><strong>Snatch Week Active</strong>More walking. Tighter posture. Still not exhausting.</div></div>`;
+  } else if (phase === 'phase3') {
+    phaseBannerWrap.innerHTML = `<div class="phase-banner"><div class="phase-banner-icon">✦</div><div class="phase-banner-text"><strong>Reveal Mode</strong>Light maintenance. De-bloat. Walk, sculpt, posture, core.</div></div>`;
+  } else {
+    phaseBannerWrap.innerHTML = '';
+  }
+
+  // Hero
+  document.getElementById('phase-label').textContent = `Day ${day} of 45  ·  ${getPhaseLabel(phase)}`;
+  document.getElementById('day-type-label').textContent = info.name;
+  document.getElementById('day-vibe').textContent = info.vibe;
+  document.getElementById('nav-day-label').textContent = DAYS_OF_WEEK[new Date().getDay()];
+
+  // Non-negotiables
+  const nnList = phase === 'phase3' ? REVEAL_NON_NEG : (phase === 'phase2' ? SNATCH_NON_NEG : NON_NEGOTIABLES);
+  const nnEl = document.getElementById('non-neg-list');
+  nnEl.innerHTML = nnList.map(n => makeCheckItem(n.id, n.text, n.sub, progress, 'today')).join('');
+
+  // Day checklist
+  const cl = DAY_CHECKLISTS[dt];
+  const clEl = document.getElementById('today-checklist');
+  clEl.innerHTML = cl.map(c => makeCheckItem(c.id, c.text, c.sub, progress, 'today')).join('');
+
+  // Progress bar
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const progress = loadTodayProgress();
+  const day = getProgramDay();
+  const phase = getPhase(day);
+  const dt = getDayType();
+  const nnList = phase === 'phase3' ? REVEAL_NON_NEG : (phase === 'phase2' ? SNATCH_NON_NEG : NON_NEGOTIABLES);
+  const cl = DAY_CHECKLISTS[dt];
+  const allIds = [...nnList.map(n => n.id), ...cl.map(c => c.id)];
+  const done = allIds.filter(id => progress[id]).length;
+  const pct = Math.round((done / allIds.length) * 100);
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function renderWorkout() {
+  const day = getProgramDay();
+  const phase = getPhase(day);
+  const dt = getDayType();
+  const info = DAY_TYPES[dt];
+  const wo = WORKOUTS[dt];
+
+  document.getElementById('wo-phase-label').textContent = `Day ${day} of 45  ·  ${getPhaseLabel(phase)}`;
+  document.getElementById('wo-day-label').textContent = info.name;
+  document.getElementById('wo-vibe').textContent = info.vibe;
+  document.getElementById('wo-time-badge').textContent = '⏱ ' + info.time;
+
+  let html = `<div class="card">
+    <div class="card-title">${wo.rounds}</div>`;
+
+  wo.exercises.forEach(ex => {
+    html += `<div class="workout-block">
+      <div class="workout-name">${ex.name}</div>
+      <div class="workout-meta">${ex.detail}</div>
+      <div class="exercise-cue">${ex.cue}</div>
+    </div>`;
+  });
+
+  html += `</div>`;
+
+  if (phase === 'phase2') {
+    html += `<div class="card"><div class="card-title">Snatch Week Notes</div>
+      <div class="check-text" style="font-size:13px; line-height:1.7; color:var(--mid);">Extra walking today. Add 10 min to your normal walk. More posture work. Same workout volume — no crazy additions. Just tighter execution.</div></div>`;
+  }
+  if (phase === 'phase3') {
+    html += `<div class="card"><div class="card-title">Reveal Mode Notes</div>
+      <div class="check-text" style="font-size:13px; line-height:1.7; color:var(--mid);">Drop to 2 rounds max. Light effort. Keep moving. No hard workouts this phase — you're maintaining what you built. Posture and core activation are your priority.</div></div>`;
+  }
+
+  document.getElementById('workout-content').innerHTML = html;
+}
+
+function renderFood() {
+  const day = getProgramDay();
+  const phase = getPhase(day);
+  const foodKey = phase === 'phase2' ? 'snatch' : (phase === 'phase3' ? 'reveal' : 'normal');
+  const meals = FOOD_MEALS[foodKey];
+  const rules = FOOD_RULES[foodKey];
+  const progress = loadTodayProgress();
+
+  document.getElementById('food-phase-label').textContent = getPhaseLabel(phase);
+
+  let mealHtml = meals.map(m => `<div class="meal-item">
+    <div class="meal-num">${m.n}</div>
+    <div><div class="meal-text" style="font-weight:400;">${m.t}</div><div class="check-sub">${m.d}</div></div>
+  </div>`).join('');
+  document.getElementById('food-meals').innerHTML = mealHtml;
+
+  let rulesHtml = rules.map(r => makeCheckItem(r.id, r.text, r.sub, progress, 'food')).join('');
+  document.getElementById('food-rules-list').innerHTML = rulesHtml;
+
+  let specialHtml = '';
+  if (phase === 'phase2') {
+    specialHtml = `<div class="card checkin-card"><div class="card-title" style="color:var(--gold);">Snatch Week Reminder</div><div class="check-text" style="color:var(--cream); font-size:13px; line-height:1.7;">No crash dieting. Eat enough to keep your energy and your curves. The goal is tight and fed, not depleted. Reduce sodium, increase potassium, stay hydrated.</div></div>`;
+  } else if (phase === 'phase3') {
+    specialHtml = `<div class="card checkin-card"><div class="card-title" style="color:var(--gold);">Reveal Mode Food</div><div class="check-text" style="color:var(--cream); font-size:13px; line-height:1.7;">Your only job is to stay fed, tight, and energized. Don't experiment with new foods. Choose protein + fruit + clean carbs over anything heavy or unknown. Water between drinks if you're drinking.</div></div>`;
+  }
+  document.getElementById('food-special-card').innerHTML = specialHtml;
+}
+
+function renderProgress() {
+  const day = getProgramDay();
+  const streak = parseInt(localStorage.getItem(STREAK_KEY) || '0');
+  const weekRate = getWeekRate();
+
+  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('stat-current-day').textContent = day;
+  document.getElementById('stat-week-rate').textContent = weekRate;
+
+  // Check-in reminder every 5 days
+  const ciWrap = document.getElementById('checkin-reminder');
+  if (day % 5 === 0) {
+    ciWrap.innerHTML = `<div class="phase-banner" style="margin-top:12px;"><div class="phase-banner-icon">📸</div><div class="phase-banner-text"><strong>Day ${day} Check-In</strong>Take a progress photo today. Same lighting. Front / side / back.</div></div>`;
+  } else {
+    ciWrap.innerHTML = '';
+  }
+
+  // Check-in items
+  const progress = loadTodayProgress();
+  let ciHtml = CHECKIN_PROMPTS.map(c => makeCheckItem(c.id, c.text, c.sub, progress, 'checkin')).join('');
+  document.getElementById('checkin-items').innerHTML = ciHtml;
+
+  // Notes
+  const saved = localStorage.getItem(NOTES_KEY + '_' + new Date().toISOString().split('T')[0]) || '';
+  document.getElementById('notes-area').value = saved;
+}
+
+// ============================================================
+// EVENTS
+// ============================================================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.addEventListener('click', e => {
+  const item = e.target.closest('.check-item');
+  if (!item) return;
+  const id = item.dataset.id;
+  const progress = loadTodayProgress();
+  progress[id] = !progress[id];
+  saveTodayProgress(progress);
+  item.classList.toggle('done', !!progress[id]);
+  updateProgressBar();
+
+  // Ripple animation
+  if (progress[id]) {
+    item.style.transition = 'background 0.15s ease';
+    item.style.background = 'rgba(184,151,107,0.08)';
+    setTimeout(() => { item.style.background = ''; }, 300);
+  }
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (confirm('Reset today\'s progress?')) {
+    localStorage.removeItem(getTodayKey());
+    document.querySelectorAll('.check-item').forEach(el => el.classList.remove('done'));
+    updateProgressBar();
+  }
+});
+
+document.getElementById('q7-open-btn').addEventListener('click', () => {
+  document.getElementById('q7-modal').classList.add('open');
+});
+document.getElementById('q7-close-btn').addEventListener('click', () => {
+  document.getElementById('q7-modal').classList.remove('open');
+});
+document.getElementById('q7-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+document.getElementById('notes-area').addEventListener('input', e => {
+  localStorage.setItem(NOTES_KEY + '_' + new Date().toISOString().split('T')[0], e.target.value);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderToday();
+renderWorkout();
+renderFood();
+renderProgress();
+</script>
+</body>
+</html>
